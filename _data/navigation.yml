@@ -1,12 +1,16 @@
-# main links links
-main:
-  - title: "Research"
-    url: /research/    
-
-  - title: "Publications"
-    url: /publications/
-    
-  - title: "CV"
-    url: /cv/
-    
- 
+# The tabs on the left, top to bottom. Colours run cold to warm.
+- title: "Home"
+  url: /
+  color: "#2f4b9b"
+- title: "Research"
+  url: /research/
+  color: "#8fb4d6"
+- title: "Consulting"
+  url: /consulting/
+  color: "#ffffff"
+- title: "CV"
+  url: /cv/
+  color: "#e8a08f"
+- title: "Contact"
+  url: /contact/
+  color: "#c4452d"

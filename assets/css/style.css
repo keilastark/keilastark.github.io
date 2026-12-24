@@ -1,0 +1,80 @@
+/* Colours and type: change these to restyle the whole site */
+:root {
+  --page: #eef1f4;
+  --ink: #17202e;
+  --quiet: #4b5666;
+  --link: #2f4b9b;
+  --link-hover: #c4452d;
+  --font: Newsreader, Georgia, serif;
+  --sidebar: 340px;
+}
+
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 0.12s; }
+
+* { box-sizing: border-box; }
+html { background: var(--page); scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 19px/1.6 var(--font); }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; z-index: 2; padding: 8px 12px; background: #fff; }
+
+/* Name and tabs: fixed, so they never move */
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); padding: 50px 24px 32px 48px; overflow-y: auto; }
+.site-name { display: block; color: var(--ink); font-size: 50px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; text-decoration: none; }
+.site-name:hover { color: var(--ink); }
+.tabs { margin-top: 44px; }
+.tab { position: relative; display: flex; align-items: center; height: 56px; padding-left: 60px; color: var(--quiet); font-size: 21px; text-decoration: none; }
+.tab::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--c); border: 1px solid #9aa5b3; border-top-width: 0; }
+.tab:first-child::before { border-top-width: 1px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-current] { color: var(--ink); font-weight: 600; }
+.tab[aria-current]::before { width: 44px; border-top-width: 1px; }
+
+/* Page area */
+.main { margin-left: var(--sidebar); max-width: 988px; padding: 54px 64px 96px; }
+h1 { margin: 0 0 28px; font-size: 36px; font-weight: 500; line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { clear: both; margin: 0 0 10px; padding-top: 44px; font-size: 26px; font-weight: 600; line-height: 1.25; }
+.text > h2:first-child { padding-top: 8px; }
+p, ul, ol { margin: 0 0 18px; max-width: 680px; }
+.text::after { content: ""; display: block; clear: both; }
+
+/* An image on its own line sits to the right of the text.
+   Italic text on the line under it becomes the caption. */
+.text p:has(> img) { float: right; clear: right; width: 320px; margin: 6px 0 20px 44px; }
+.text p > img { display: block; width: 100%; height: auto; }
+.text p > img ~ em { display: block; margin-top: 8px; color: var(--quiet); font-size: 16px; font-style: normal; line-height: 1.4; }
+
+/* Home */
+.intro { display: flex; align-items: center; gap: 28px; margin-bottom: 28px; }
+.intro h1 { margin: 0; }
+.headshot { flex-shrink: 0; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
+.text-home { font-size: 21px; }
+.profiles { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 26px 0 0; padding: 0; list-style: none; }
+.profiles a { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.profiles svg { width: 26px; height: 26px; fill: currentColor; }
+
+/* Download button */
+.button { display: inline-block; padding: 13px 24px; background: var(--ink); color: #fff; font-weight: 500; text-decoration: none; }
+.button:hover { background: var(--link); color: #fff; }
+
+/* Phones and narrow windows: name and tabs move to the top */
+@media (max-width: 860px) {
+  .sidebar { position: static; width: auto; padding: 28px 24px 0; }
+  .site-name { font-size: 40px; }
+  .tabs { display: flex; margin-top: 22px; }
+  .tab { flex: 1 1 auto; height: 52px; padding: 12px 8px 0 0; font-size: 17px; }
+  .tab::before, .tab[aria-current]::before { width: auto; right: 0; bottom: auto; height: 6px; border-width: 1px 0 1px 1px; }
+  .tab:last-child::before { border-right-width: 1px; }
+  .tab[aria-current]::before { height: 14px; }
+  .main { margin-left: 0; padding: 32px 24px 64px; }
+  h1 { font-size: 31px; }
+}
+@media (max-width: 600px) {
+  .text p:has(> img) { float: none; width: auto; margin: 6px 0 20px; }
+  .intro { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .text-home { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

@@ -1,31 +1,57 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/headshot.jpg' | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <body>
+  <header class="sidebar">
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="tabs" aria-label="Pages">
+      {% for tab in site.data.navigation %}
+      <a class="tab" href="{{ tab.url | relative_url }}" style="--c: {{ tab.color }}"{% if page.url == tab.url %} aria-current="page"{% endif %}>{{ tab.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+  <main class="main" id="main">
+    {% if page.headshot %}
+    <div class="intro">
+      <img class="headshot" src="{{ page.headshot | relative_url }}" alt="Portrait of {{ site.title }}">
+      <h1>{{ page.title }}</h1>
+    </div>
+    {% else %}
+    <h1>{{ page.title }}</h1>
+    {% endif %}
 
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+    <div class="text{% if page.headshot %} text-home{% endif %}">
+      {{ content }}
     </div>
 
-    {% include scripts.html %}
-
-  </body>
+    {% if page.profile_links %}
+    <ul class="profiles">
+      <li><a href="{{ site.google_scholar | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Z"/><path d="M5 13.2V17c0 1.9 3.1 3.6 7 3.6s7-1.700 7-3.600v-3.800l-7 3.800-7-3.800Z"/></svg>
+        Google Scholar</a></li>
+      <li><a href="{{ site.bluesky | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.500C10.600 7.200 6.800 3.600 3.700 3.200 1.900 3 1.500 4.300 1.700 6.400c.300 3.200 1 5.600 2.700 6.500 1 .500 2.200.600 3.400.500-2.300.500-3.700 1.700-3 3.900.600 2 2.300 3.700 4 3.500 1.800-.200 2.700-2.700 3.200-5 .500 2.300 1.400 4.800 3.200 5 1.700.200 3.400-1.500 4-3.500.700-2.200-.700-3.400-3-3.900 1.200.100 2.400 0 3.400-.500 1.700-.900 2.400-3.300 2.700-6.500.200-2.100-.200-3.400-2-3.200-3.100.400-6.900 4-8.300 7.300Z"/></svg>
+        Bluesky</a></li>
+    </ul>
+    {% endif %}
+  </main>
+</body>
 </html>
