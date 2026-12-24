@@ -1,5 +1,5 @@
 ---
-title: "Linking thermal trait variation from gene to community dynamics"
+title: "Linking thermal trait variation from gene to metacommunity dynamics"
 permalink: /
 headshot: /images/headshot.jpg
 profile_links: true
@@ -8,4 +8,4 @@ redirect_from:
   - /about.html
 ---
 
-I am an integrative biologist with training in marine community ecology. My research investigates the causes and consequences of thermal trait variation within and among species to understand how shifting thermal regimes affects community assembly and ecosystem functioning. I draw from concepts in metabolic scaling, metacommunity theory, and trait-based community ecology, and integrate theory, experiments, and molecular approaches to address these aims. I am also passionate about social equity and human well-being in marine conservation, and conduct interdisciplinary research on this topic.
+I am an aquatic community ecologist who is curious about the mechanisms by which communities change over time, particularly under changing thermal regimes. Community composition is determined by species' fitness responses to environmental conditions, biotic interactions, and spatial dynamics, which are mediated by traits that evolve (sometimes quite rapidly). Simplifying this variation while emphasizing the most important determinants of community dynamics is an eternal challenge faced by ecologists. My work draws from concepts in metabolic scaling, metacommunity theory, and trait-based ecology, and uses theory, experiments, modeling, and molecular approaches for an integrative yet tractable understanding of thermal trait variation in diverse communities. 
